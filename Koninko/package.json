@@ -1,0 +1,13 @@
+{
+  "name": "koninko",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KONINKO messenger with WebRTC voice calls",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

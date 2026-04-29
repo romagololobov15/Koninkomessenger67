@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>KONINKO</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-bg"></div>
+    <main class="phone-shell">
+      <section id="authScreen" class="screen auth-screen">
+        <header class="brand">KONINKO</header>
+        <form id="loginForm" class="auth-form">
+          <label class="field">
+            <input id="loginInput" type="email" placeholder="Email" required />
+          </label>
+          <label class="field">
+            <input id="passwordInput" type="password" placeholder="Пароль" required />
+          </label>
+          <button class="btn btn-primary" type="submit">Войти</button>
+          <button id="registerBtn" class="btn btn-secondary" type="button">Регистрация</button>
+        </form>
+      </section>
+
+      <section id="chatScreen" class="screen chat-screen hidden">
+        <header class="topbar">
+          <button id="openSidebarBtn" class="icon-btn" type="button">☰</button>
+          <div class="topbar-title">KONINKO</div>
+          <button id="logoutBtn" class="icon-btn" type="button">⎋</button>
+        </header>
+
+        <aside id="sidebar" class="sidebar">
+          <div class="sidebar-head">
+            <input id="searchInput" class="search-input" type="search" placeholder="Поиск..." />
+          </div>
+          <ul id="chatList" class="chat-list"></ul>
+        </aside>
+
+        <section class="chat-panel">
+          <div class="chat-header">
+            <div id="chatHeader" class="chat-header-title">Выберите чат</div>
+            <div class="chat-actions">
+              <button id="voiceCallBtn" class="round-btn" type="button" title="Аудиозвонок">📞</button>
+              <button id="videoCallBtn" class="round-btn" type="button" title="Видеозвонок">🎥</button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <form id="sendForm" class="composer">
+            <button id="pickPhotoBtn" class="composer-icon" type="button" title="Фото">📷</button>
+            <input id="photoInput" type="file" accept="image/*" hidden />
+            <input id="messageInput" type="text" placeholder="Введите сообщение..." autocomplete="off" />
+            <button class="send-btn" type="submit">➤</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <div id="callModal" class="modal hidden">
+      <div class="modal-card">
+        <div id="callTitle" class="modal-title">Вызов...</div>
+        <p id="callText" class="modal-text"></p>
+        <button id="endCallBtn" class="btn btn-primary" type="button">Завершить</button>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
